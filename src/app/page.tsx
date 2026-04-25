@@ -1,4 +1,3 @@
-// src/app/page.tsx
 import Configuracoes from "@/components/sections/Configuracoes";
 import Depoimentos from "@/components/sections/Depoimentos";
 import Diferenciais from "@/components/sections/Diferenciais";
