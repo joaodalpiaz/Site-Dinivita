@@ -1,26 +1,49 @@
+/* Importação do Tailwind v4 */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Configuração do Tema diretamente no CSS (Substitui o tailwind.config.ts) */
+@theme {
+  /* Cores Customizadas */
+  --color-primary: #10A09A;
+  --color-primary-hover: #0D8A85;
+  --color-primary-light: #D1FAE5;
+  --color-surface: #F8FAFC;
+  --color-text-dark: #0F172A;
+  --color-text-base: #334155;
+
+  /* Fontes Customizadas apontando para as variáveis do layout.tsx */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+.text-gradient-green {
+  background: linear-gradient(90deg, #10A09A 0%, #34D399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}
+
+/* No seu src/app/globals.css */
+
+.btn-gradient {
+  background: linear-gradient(90deg, #10A09A 0%, #34D399 50%, #10A09A 100%);
+  background-size: 200% auto;
+  color: white;
+  border: none;
+  /* CORREÇÃO: Usamos 'all' para garantir que a subida seja animada suavemente */
+  transition: all 0.3s ease, background-position 0.5s ease-in-out;
+}
+
+.btn-gradient:hover {
+  background-position: right center;
+  box-shadow: 0 10px 25px -5px rgba(16, 160, 154, 0.4);
 }
