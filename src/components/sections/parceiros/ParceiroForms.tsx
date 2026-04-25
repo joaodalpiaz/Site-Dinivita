@@ -1,4 +1,4 @@
-"use client"; // Necessário para usar hooks como useState
+"use client";
 
 import { useState } from "react";
 

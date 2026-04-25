@@ -1,6 +1,6 @@
-import ServicosHero from "../../components/sections/servicos/ServicosHero"
-import ServicosLista from "../../components/sections/servicos/ServicosLista";
-import ServicosIntro from "../../components/sections/servicos/ServicosIntro";
+import ServicosHero from "@/components/sections/servicos/ServicosHero"
+import ServicosLista from "@/components/sections/servicos/ServicosLista";
+import ServicosIntro from "@/components/sections/servicos/ServicosIntro";
 
 export const metadata = {
   title: "Sobre Nós | Divinità & Green Innovation",

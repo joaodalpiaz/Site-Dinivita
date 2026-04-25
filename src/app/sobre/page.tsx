@@ -1,6 +1,6 @@
-import SobreHero from "../../components/sections/sobre/SobreHero"
-import SobreHistoria from "../../components/sections/sobre/SobreHistoria";
-import SobreCultura from "../../components/sections/sobre/SobreCultura";
+import SobreHero from "@/components/sections/sobre/SobreHero"
+import SobreHistoria from "@/components/sections/sobre/SobreHistoria";
+import SobreCultura from "@/components/sections/sobre/SobreCultura";
 
 export const metadata = {
   title: "Sobre Nós | Divinità & Green Innovation",

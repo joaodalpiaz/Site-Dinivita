@@ -1,5 +1,3 @@
-// src/components/sections/Facilidades.tsx
-
 export default function Facilidades() {
   const facilidades = [
     {

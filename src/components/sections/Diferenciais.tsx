@@ -1,5 +1,3 @@
-// src/components/sections/Diferenciais.tsx
-
 export default function Diferenciais() {
   const features = [
     {

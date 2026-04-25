@@ -1,5 +1,3 @@
-// src/components/sections/sobre/SobreCultura.tsx
-
 export default function SobreCultura() {
   return (
     <section className="py-24 bg-white border-t border-slate-100">

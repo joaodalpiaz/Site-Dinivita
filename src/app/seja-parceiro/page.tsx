@@ -1,5 +1,5 @@
-import ParceiroHero from "../../components/sections/parceiros/ParceiroHero";
-import ParceiroForms from "../../components/sections/parceiros/ParceiroForms";
+import ParceiroHero from "@/components/sections/parceiros/ParceiroHero";
+import ParceiroForms from "@/components/sections/parceiros/ParceiroForms";
 
 export const metadata = {
   title: "Seja Parceiro | Divinità & Green Innovation",
