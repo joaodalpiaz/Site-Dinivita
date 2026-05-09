@@ -43,10 +43,8 @@ export default function Distribuidor() {
   return (
     <section className="py-24 bg-[#032612] relative overflow-hidden">
       
-      {/* Glow Superior */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#10A09A]/40 rounded-full blur-[130px] pointer-events-none"></div>
       
-      {/* Glow Inferior */}
       <div className="absolute bottom-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#10B981]/10 rounded-full blur-[140px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

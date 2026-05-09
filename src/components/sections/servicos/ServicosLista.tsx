@@ -33,14 +33,12 @@ export default function ServicosLista() {
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Título da Seção - Agora MUITO maior no mobile (text-5xl) e no desktop (md:text-6xl) */}
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight inline-block bg-clip-text text-transparent bg-gradient-to-r from-[#10A09A] to-[#34D399] pb-2">
             Serviços
           </h2>
         </div>
 
-        {/* Grid Flexível */}
         <div className="flex flex-wrap justify-center gap-8">
           
           {servicos.map((servico, index) => (
@@ -64,7 +62,6 @@ export default function ServicosLista() {
 
         </div>
 
-        {/* Botão Saiba Mais */}
         <div className="mt-16 flex justify-center">
           <a 
             href="https://api.whatsapp.com/send?phone=5511970973613" 

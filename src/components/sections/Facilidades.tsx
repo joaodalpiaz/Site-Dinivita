@@ -69,7 +69,6 @@ export default function Facilidades() {
     <section className="py-24 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Cabeçalho da Seção */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold text-text-dark tracking-tighter mb-4">
             Facilidades para conquistar a sua <span className="text-gradient-green">liberdade</span>
@@ -79,19 +78,16 @@ export default function Facilidades() {
           </p>
         </div>
 
-        {/* Grid de Facilidades (3 colunas em desktop) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {facilidades.map((item, index) => (
             <div 
               key={index}
               className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all duration-300 transform hover:-translate-y-1 group"
             >
-              {/* Ícone */}
               <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
                 {item.icon}
               </div>
               
-              {/* Textos */}
               <h3 className="text-xl font-bold text-text-dark mb-3 tracking-tight">
                 {item.title}
               </h3>

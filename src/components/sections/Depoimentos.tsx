@@ -21,11 +21,9 @@ export default function Depoimentos() {
   ];
 
   return (
-    // Fundo branco para manter a consistência luminosa do site
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* PARTE 1: Histórias que Inspiram (Vídeos) */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary font-bold tracking-widest uppercase text-xs mb-3 block">
             Histórias Reais
@@ -38,7 +36,6 @@ export default function Depoimentos() {
           </p>
         </div>
 
-        {/* Grid de Vídeos - 2 colunas no desktop */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
           <div className="aspect-video rounded-3xl overflow-hidden shadow-lg border border-slate-100 group">
             <iframe
@@ -59,7 +56,6 @@ export default function Depoimentos() {
         </div>
 
 
-        {/* PARTE 2: Avaliações do Google */}
         <div className="pt-16 border-t border-slate-100">
           <div className="flex flex-col items-center text-center md:flex-row md:items-end md:text-left md:justify-between mb-10 gap-4">
             <div>
@@ -67,10 +63,8 @@ export default function Depoimentos() {
                 Avaliações de Clientes
               </h2>
               
-              {/* Contêiner das estrelas - justify-center no mobile, justify-start no PC */}
               <div className="flex items-center justify-center md:justify-start gap-2 text-yellow-400">
                 <div className="flex">
-                  {/* Seus ícones de estrela aqui */}
                   ★★★★★
                 </div>
                 <span className="text-slate-600 text-sm font-medium">Nota 4.6 no Google</span>
@@ -87,7 +81,6 @@ export default function Depoimentos() {
             </a>
           </div>
 
-          {/* Grid de Reviews */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reviews.map((review, index) => (
               <div 
@@ -95,7 +88,6 @@ export default function Depoimentos() {
                 className="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-center gap-4 mb-6">
-                  {/* Avatar Simulado com as Iniciais */}
                   <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">
                     {review.avatar}
                   </div>

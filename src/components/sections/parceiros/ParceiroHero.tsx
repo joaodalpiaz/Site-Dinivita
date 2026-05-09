@@ -24,7 +24,6 @@ export default function ParceiroHero() {
             Parceiro
           </span>
         </h1>
-        {/* Este é o parágrafo que estava faltando e que iguala a altura do banner com o resto do site */}
         <p className="text-lg md:text-xl text-slate-300 font-light max-w-3xl mx-auto leading-relaxed">
           Junte-se à revolução da mobilidade. Oferecemos oportunidades exclusivas para empresas e profissionais liberais que desejam representar a Divinità e a Green Innovation.
         </p>

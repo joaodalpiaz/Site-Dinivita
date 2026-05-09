@@ -1,12 +1,9 @@
 export default function FloatingWhatsApp() {
   return (
-    // Z-50 garante que ele fique sempre por cima de tudo. Bottom e Right definem a posição.
     <div className="fixed bottom-6 right-6 z-50 group">
       
-      {/* Efeito de pulsação (Anel de luz piscando atrás do botão) */}
       <div className="absolute inset-0 bg-[#25D366] rounded-full animate-ping opacity-60 group-hover:opacity-0 transition-opacity duration-300"></div>
 
-      {/* O Botão Principal */}
       <a
         href="https://api.whatsapp.com/send?phone=5511970973613"
         target="_blank"
@@ -15,7 +12,6 @@ export default function FloatingWhatsApp() {
         className="relative flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20BD5A] text-white rounded-full shadow-lg shadow-[#25D366]/40 transition-all duration-300 transform group-hover:-translate-y-2 group-hover:scale-110"
         aria-label="Fale conosco no WhatsApp"
       >
-        {/* Ícone oficial do WhatsApp em SVG */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"

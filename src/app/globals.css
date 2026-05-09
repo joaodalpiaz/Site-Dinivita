@@ -1,9 +1,6 @@
-/* Importação do Tailwind v4 */
 @import "tailwindcss";
 
-/* Configuração do Tema diretamente no CSS (Substitui o tailwind.config.ts) */
 @theme {
-  /* Cores Customizadas */
   --color-primary: #10A09A;
   --color-primary-hover: #0D8A85;
   --color-primary-light: #D1FAE5;
@@ -11,7 +8,6 @@
   --color-text-dark: #0F172A;
   --color-text-base: #334155;
 
-  /* Fontes Customizadas apontando para as variáveis do layout.tsx */
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
@@ -32,14 +28,11 @@
   display: inline-block;
 }
 
-/* No seu src/app/globals.css */
-
 .btn-gradient {
   background: linear-gradient(90deg, #10A09A 0%, #34D399 50%, #10A09A 100%);
   background-size: 200% auto;
   color: white;
   border: none;
-  /* CORREÇÃO: Usamos 'all' para garantir que a subida seja animada suavemente */
   transition: all 0.3s ease, background-position 0.5s ease-in-out;
 }
 

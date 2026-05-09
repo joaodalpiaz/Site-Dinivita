@@ -5,7 +5,6 @@ export default function SobreHistoria() {
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
         
-        {/* Bloco 1: A Origem */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="order-2 lg:order-1">
             <h2 className="text-3xl font-bold text-[#061612] mb-6 tracking-tight">
@@ -25,10 +24,8 @@ export default function SobreHistoria() {
           </div>
         </div>
 
-        {/* Bloco 2: Destaque DIVINITÀ */}
         <div className="bg-slate-50 rounded-3xl p-8 md:p-12 border border-slate-100 shadow-sm">
           <div className="mb-6">
-            {/* O efeito de gradiente adicionado aqui no título da Divinità */}
             <h2 className="text-xl md:text-2xl font-extrabold uppercase tracking-wider inline-block border-b-2 border-[#10A09A] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-[#10A09A] to-[#34D399]">
               Divinità
             </h2>
@@ -38,7 +35,6 @@ export default function SobreHistoria() {
           </p>
         </div>
 
-        {/* Bloco 3: Aquisições e Tecnologia */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
             <Image src="/images/sobre-divinita.png" alt="Cadeira Divinità em destaque" fill className="object-cover" />

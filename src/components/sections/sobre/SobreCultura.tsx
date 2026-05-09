@@ -4,9 +4,7 @@ export default function SobreCultura() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           
-          {/* Card Conduta Ética */}
           <div className="bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:border-[#10A09A]/30 transition-all duration-300 flex flex-col items-start">
-            {/* Ícone Padronizado */}
             <div className="w-14 h-14 bg-[#10A09A]/10 rounded-2xl flex items-center justify-center text-[#10A09A] mb-8">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
@@ -21,9 +19,7 @@ export default function SobreCultura() {
             </p>
           </div>
 
-          {/* Card Missão */}
           <div className="bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:border-[#10A09A]/30 transition-all duration-300 flex flex-col items-start">
-            {/* Ícone Padronizado (Mesma cor e container) */}
             <div className="w-14 h-14 bg-[#10A09A]/10 rounded-2xl flex items-center justify-center text-[#10A09A] mb-8">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>

@@ -100,7 +100,6 @@ export default function Diferenciais() {
     <section id="diferenciais" className="py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Cabeçalho da Seção */}
         <div className="mb-16 max-w-2xl">
           <h2 className="text-4xl md:text-5xl font-extrabold text-text-dark tracking-tighter mb-4">
             Diferenciais que definem a <span className="text-gradient-green">Divinità</span>
@@ -110,12 +109,10 @@ export default function Diferenciais() {
           </p>
         </div>
 
-        {/* Grid de Cards (9 itens) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
             <div 
               key={index}
-              // MODIFICAÇÃO AQUI: shadow-sm -> shadow-xl para relevo base, hover:shadow-xl -> hover:shadow-2xl
               className="group bg-white p-10 rounded-3xl border border-slate-100 shadow-xl transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 hover:border-primary/20 hover:-translate-y-1"
             >
               <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-8 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110">

@@ -42,7 +42,6 @@ export default function CompanhiasGrid() {
     <section className="py-24 bg-white relative z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Cabeçalho da Seção */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#061612] mb-4">
             Companhias Aéreas <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#10A09A] to-[#34D399]">Aprovadas</span>
@@ -52,15 +51,13 @@ export default function CompanhiasGrid() {
           </p>
         </div>
 
-        {/* Grid Flexível/Responsivo */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
           {companhias.map((cia, index) => (
             <a 
               key={index} 
               href={cia.link} 
               target="_blank" 
-              rel="noopener noreferrer"
-              // O grupo (group) permite fazer o efeito do logo cinza ficar colorido no hover
+              rel="noopener noreferrer nofollow"
               className="group bg-white border border-slate-100 rounded-2xl p-6 aspect-[4/3] flex items-center justify-center shadow-sm hover:shadow-xl hover:border-[#10A09A]/30 transition-all duration-300 transform hover:-translate-y-1"
             >
               <div className="relative w-full h-full flex items-center justify-center">
@@ -68,7 +65,6 @@ export default function CompanhiasGrid() {
                   src={cia.logo} 
                   alt={`Logotipo da ${cia.name}`}
                   fill
-                  // Grayscale nativo que some no hover (group-hover:grayscale-0)
                   className="object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
                 />
               </div>
