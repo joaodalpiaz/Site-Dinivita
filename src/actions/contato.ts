@@ -16,7 +16,7 @@ export async function enviarContato(dados: ContatoData) {
     const { error } = await resend.emails.send({
       from: "Site Divinità <onboarding@resend.dev>", 
       to: ["comercialgreeninnovation@outlook.com"],
-      subject: `NOVO CONTATO: ${dados.nome}`,
+      subject: `NOVO CONTATO PELO SITE: ${dados.nome}`,
       replyTo: dados.email, 
       html: `
         <div style="font-family: sans-serif; color: #333; max-width: 600px; padding: 20px; border: 1px solid #eee; border-radius: 12px;">

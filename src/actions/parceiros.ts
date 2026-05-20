@@ -18,7 +18,7 @@ export async function submeterParceria(dados: FormData, tipo: "Empresa" | "Profi
     const { error: emailError } = await resend.emails.send({
       from: "Green Innovation Web <onboarding@resend.dev>", // Mude para o seu domínio verificado depois, ex: contato@greeninnovation.com.br
       to: ["comercialgreeninnovation@outlook.com"],
-      subject: `NOVO LEAD (${tipo}): ${dados.nomeOuRazao}`,
+      subject: `NOVO PARCEIRO PELO SITE(${tipo}): ${dados.nomeOuRazao}`,
       html: `
         <div style="font-family: Arial, sans-serif; color: #333; max-width: 600px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
           <h2 style="color: #10A09A;">Novo Pedido de Parceria Divinità</h2>
