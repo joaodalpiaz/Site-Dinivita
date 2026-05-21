@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -68,6 +69,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`scroll-smooth ${spaceGrotesk.variable} ${dmSans.variable}`}>
       <body className="font-sans antialiased text-text-base">
+        <GoogleTagManager gtmId="GTM-P47WDHNB" />
         <Header />
         {children}
         <Footer />
