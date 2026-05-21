@@ -5,7 +5,7 @@ export default function ContatoHero() {
     <section className="relative pt-48 pb-32 md:pt-56 md:pb-40 bg-[#061612] overflow-hidden flex flex-col justify-center">
       <div className="absolute inset-0 z-0 opacity-30">
         <Image 
-          src="/images/contato-hero-v2.jpg" 
+          src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398705/contato-hero-v2_fo1wva.jpg" 
           alt="Pessoa colocando a cadeira Divinità no porta-malas do carro" 
           fill 
           className="object-cover"

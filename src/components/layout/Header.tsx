@@ -84,7 +84,7 @@ export default function Header() {
             
             <Link href="/" className="flex-shrink-0 flex items-center group">
               <Image 
-                src="/images/logo-header.png" 
+                src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398705/logo-header_funxyj.png" 
                 alt="Logo Divinità" 
                 width={150}
                 height={50}

@@ -11,7 +11,7 @@ export default function Footer() {
           
           <div className="lg:col-span-2 space-y-10">
             <Image 
-              src="/images/logo-header.png" 
+              src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398705/logo-header_funxyj.png" 
               alt="Logo Divinità" 
               width={180}
               height={60}

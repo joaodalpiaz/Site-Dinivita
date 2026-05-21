@@ -20,7 +20,7 @@ export default function SobreHistoria() {
             </div>
           </div>
           <div className="order-1 lg:order-2 relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-            <Image src="/images/sobre-familia.jpg" alt="Família Divinità" fill className="object-cover" />
+            <Image src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398718/sobre-familia_pib76a.jpg" alt="Família Divinità" fill className="object-cover" />
           </div>
         </div>
 
@@ -37,7 +37,7 @@ export default function SobreHistoria() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-            <Image src="/images/sobre-divinita.png" alt="Cadeira Divinità em destaque" fill className="object-cover" />
+            <Image src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398710/sobre-divinita_wh89it.png" alt="Cadeira Divinità em destaque" fill className="object-cover" />
           </div>
           <div>
             <h2 className="text-3xl font-bold text-[#061612] mb-6 tracking-tight">

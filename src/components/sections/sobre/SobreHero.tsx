@@ -5,7 +5,7 @@ export default function SobreHero() {
     <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 bg-[#061612] overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-30">
         <Image 
-          src="/images/sobre-hero.jpg" 
+          src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398711/sobre-hero_olig0l.jpg" 
           alt="Pessoas na praia com a cadeira Divinità" 
           fill 
           className="object-cover"

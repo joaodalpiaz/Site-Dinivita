@@ -8,21 +8,21 @@ export default function Configuracoes() {
       badge: "Kit Cross",
       title: "Kit Cross",
       description: "Mobilidade off-road: areia, grama, brita e barro.",
-      image: "/images/kit-cross.png",
+      image: "https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398706/kit-cross_vz08oj.png",
       alt: "Cadeira de rodas motorizada Divinità equipada com Kit Cross para terrenos off-road" 
     },
     {
       badge: "Full Power",
       title: "Full Power",
       description: "Engate rápido de alta performance imbatível.",
-      image: "/images/full-power.png",
+      image: "https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398710/full-power_bphnwx.png",
       alt: "Acessório Full Power de engate rápido de alta performance para cadeira de rodas elétrica" 
     },
     {
       badge: "Rebking",
       title: "Rebking",
       description: "Robustez e agilidade para superar qualquer desafio urbano.",
-      image: "/images/rebking.png",
+      image: "https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398707/rebking_eizk0a.png",
       alt: "Cadeira de rodas motorizada Divinità modelo Rebking" 
     }
   ];
