@@ -141,7 +141,9 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-white/5 text-center flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
           <p>© {new Date().getFullYear()} Green Innovation. Todos os direitos reservados.</p>
-          <p>Feito para garantir sua autonomia.</p>
+          <a href="https://api.whatsapp.com/send?phone=5548988524820&text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Divinit%C3%A0%20Green%20Innovation." target="_blank" rel="noopener noreferrer">
+            Desenvolvido por joaovdsoares
+          </a>
         </div>
 
       </div>
