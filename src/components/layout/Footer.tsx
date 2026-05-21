@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 export default function Footer() {
   return (
     <footer className="bg-[#032612] text-white pt-20 pb-10 border-t border-white/5 relative z-10">
@@ -8,6 +10,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           
           <div className="lg:col-span-2 space-y-10">
+            <Image 
+              src="/images/logo-header.png" 
+              alt="Logo Divinità" 
+              width={180}
+              height={60}
+              className="w-40 md:w-48 h-auto object-contain"
+            />
             <div>
               <h3 className="text-[#34D399] font-bold text-xl mb-4">Financiamento</h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4 max-w-lg">
@@ -22,18 +31,6 @@ export default function Footer() {
               className="text-[#34D399] text-sm font-semibold hover:underline transition-all">
                 Entre em contato conosco e saiba mais.
               </a>
-            </div>
-
-            <div>
-              <h3 className="text-[#34D399] font-bold text-xl mb-4">Consórcio sem juros em até 90x</h3>
-              <p className="text-slate-300 text-sm leading-relaxed mb-2 max-w-lg">
-                Com o consórcio Green você pode adquirir a Divinità e sua linha
-                completa de kits e acessórios com condições mais que especiais, sem
-                taxa de juros (somente taxa de administração) com cartas já
-                contempladas, ao realizar pagamento da primeira parcela já pode
-                receber seu pedido!
-              </p>
-              <p className="text-xs text-slate-500 mt-4">Sujeito à analise de crédito.</p>
             </div>
           </div>
 
@@ -54,10 +51,6 @@ export default function Footer() {
                   rel="noopener noreferrer" 
                   className="hover:text-[#34D399] transition-colors">Banrisul</a></li>
                 <li><a className="hover:text-[#34D399] transition-colors">Crédito consignado</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=5511970973613" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hover:text-[#34D399] transition-colors">Consórcio</a></li>
               </ul>
             </div>
 
