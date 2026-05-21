@@ -6,7 +6,7 @@ export default function FaqHero() {
       
       <div className="absolute top-0 left-0 w-full h-full z-0 opacity-30">
         <Image 
-          src="/images/faq-hero.JPG" 
+          src="/images/faq-hero.jpg" 
           alt="Pessoa sorrindo e recebendo atendimento sobre a cadeira Divinità" 
           fill 
           className="object-cover object-center transform scale-110 origin-center"

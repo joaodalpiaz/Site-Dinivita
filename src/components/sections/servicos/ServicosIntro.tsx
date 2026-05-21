@@ -11,7 +11,7 @@ export default function ServicosIntro() {
             
             <div className="relative z-10 w-full aspect-[4/3] rounded-3xl overflow-hidden border-4 border-white shadow-lg">
               <Image 
-                src="/images/servicos-intro.JPG" 
+                src="/images/servicos-intro.jpg" 
                 alt="Equipe Green Innovation levantando a cadeira Divinità" 
                 fill 
                 className="object-cover"

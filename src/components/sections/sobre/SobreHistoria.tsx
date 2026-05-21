@@ -20,7 +20,7 @@ export default function SobreHistoria() {
             </div>
           </div>
           <div className="order-1 lg:order-2 relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-            <Image src="/images/sobre-familia.JPG" alt="Família Divinità" fill className="object-cover" />
+            <Image src="/images/sobre-familia.jpg" alt="Família Divinità" fill className="object-cover" />
           </div>
         </div>
 
