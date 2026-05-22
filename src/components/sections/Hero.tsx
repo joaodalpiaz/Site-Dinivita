@@ -18,7 +18,7 @@ export default function Hero() {
             playsInline 
             className="hidden md:block w-full h-full object-cover opacity-50"
           >
-            <source src="https://res.cloudinary.com/diq8ntcwq/video/upload/v1779399017/copy-divinita_mq0mbh.mp4" type="video/mp4" />
+            <source src="/videos/copy-divinita.mp4" type="video/mp4" />
           </video>
           
           <video 
@@ -28,7 +28,7 @@ export default function Hero() {
             playsInline 
             className="block md:hidden w-full h-full object-cover opacity-50"
           >
-            <source src="https://res.cloudinary.com/diq8ntcwq/video/upload/v1779399006/copy-divinita-vertical_bcevyy.mp4" type="video/mp4" />
+            <source src="/videos/copy-divinita-vertical.mp4" type="video/mp4" />
           </video>
 
           <div className="absolute inset-0 bg-gradient-to-b from-[#061612]/90 via-transparent to-[#061612]/95"></div>

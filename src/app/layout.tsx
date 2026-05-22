@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "Divinità",
     images: [
       {
-        url: "https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398706/og-image_fm0egv.jpg",
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Cadeira de rodas motorizada Divinità na praia com o Kit Cross",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Divinità | Cadeira de Rodas Motorizada",
     description: "Pesa apenas 26kg, é dobrável e modular. Ande na praia! Recupere sua autonomia com a tecnologia mais avançada do mercado.",
-    images: ["https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398706/og-image_fm0egv.jpg"],
+    images: ["/images/og-image.jpg"],
   },
   
   icons: {

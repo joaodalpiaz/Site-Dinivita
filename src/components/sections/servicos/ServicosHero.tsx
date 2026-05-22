@@ -5,7 +5,7 @@ export default function ServicosHero() {
     <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 bg-[#061612] overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-30">
         <Image 
-          src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398709/servicos-hero_j0wl80.jpg" 
+          src="/images/servicos-hero.jpg" 
           alt="Nossas soluções e serviços em mobilidade" 
           fill 
           className="object-cover"

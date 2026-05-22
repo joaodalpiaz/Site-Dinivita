@@ -5,7 +5,7 @@ export default function ParceiroHero() {
     <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 bg-[#061612] overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-30">
         <Image 
-          src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398707/parceiro-hero-v2_ypu8op.jpg" 
+          src="/images/parceiro-hero-v2.jpg" 
           alt="Duas pessoas conversando e segurando uma bola, representando parceria" 
           fill 
           className="object-cover"

@@ -5,7 +5,7 @@ export default function SacHero() {
     <section className="relative block pt-40 pb-28 md:pt-48 md:pb-32 bg-[#061612] overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full z-0 opacity-30">
         <Image 
-          src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398708/sac-hero_di6svm.jpg" 
+          src="/images/sac-hero.jpg" 
           alt="Atendimento ao cliente Green Innovation" 
           fill 
           className="object-cover object-center transform scale-110 origin-center"

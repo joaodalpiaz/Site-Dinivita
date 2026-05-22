@@ -6,7 +6,7 @@ export default function CompanhiasHero() {
       
       <div className="absolute top-0 left-0 w-full h-full z-0 opacity-30">
         <Image 
-          src="https://res.cloudinary.com/diq8ntcwq/image/upload/f_auto,q_auto/v1779398711/companhias-hero_wk0jjb.jpg" 
+          src="/images/companhias-hero.jpg" 
           alt="Silhueta de um avião comercial no pôr do sol" 
           fill 
           className="object-cover object-center transform scale-110 origin-center"
