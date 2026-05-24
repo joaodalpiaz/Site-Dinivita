@@ -8,7 +8,7 @@ export default function Hero() {
 
   return (
     <>
-      <section className="relative w-full h-screen min-h-[100svh] overflow-hidden flex flex-col justify-between bg-[#061612]">
+      <section className="relative w-full min-h-[100dvh] overflow-hidden flex flex-col justify-between bg-[#061612]">
         
         <div className="absolute inset-0 z-0 w-full h-full">
           <video 
