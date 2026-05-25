@@ -13,7 +13,7 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.cadeiraderodasleve.com.br"),
-  title: "Divinità | Cadeira de Rodas Motorizada Ultra Leve",
+  title: "Divinità | Cadeira de Rodas Off Road Ultra Leve Portátil",
   description: "Conheça a Divinità. A cadeira de rodas motorizada pesando apenas 26kg. Modular, off-road e projetada para garantir sua total autonomia.",
   keywords: ["cadeira de rodas motorizada", "cadeira de rodas elétrica", "cadeira de rodas ultra leve", "divinità", "mobilidade", "cadeira dobrável", "kit cross", "cadeira de rodas na praia"],
   authors: [{ name: "Green Innovation", url: "https://www.cadeiraderodasleve.com.br" }],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Divinità | Cadeira de Rodas Motorizada Ultra Leve",
+    title: "Divinità | Cadeira de Rodas Off Road Ultra Leve Portátil",
     description: "Pesa apenas 26kg, é dobrável e modular. Ande na praia! Recupere sua autonomia com a tecnologia mais avançada do mercado.",
     url: "https://www.cadeiraderodasleve.com.br",
     siteName: "Divinità",
