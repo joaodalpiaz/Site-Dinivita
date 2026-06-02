@@ -48,7 +48,7 @@ export function OuvidoriaForm() {
           <div className="max-w-2xl mx-auto mb-10 p-6 rounded-2xl border text-center transition-all animate-fade-in-up bg-[#34D399]/10 border-[#34D399] text-[#061612]">
             <p className="font-bold text-lg">Manifestação enviada com sucesso!</p>
             <p className="text-[#10A09A] mt-1">Protocolo: <strong>{mensagemSucesso.protocolo}</strong></p>
-            <p className="text-sm mt-2 opacity-80">A nossa equipa analisará a sua solicitação e retornará o mais breve possível.</p>
+            <p className="text-sm mt-2 opacity-80">A nossa equipe analisará a sua solicitação e retornará o mais breve possível.</p>
           </div>
         )}
 
@@ -83,7 +83,7 @@ export function OuvidoriaForm() {
             <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 shadow-sm">
               <h3 className="text-xl font-bold text-[#10A09A] mb-3">Prazo de retorno</h3>
               <p className="text-slate-600">
-                Após o envio da manifestação, a nossa equipa analisará a sua solicitação e retornará o mais breve possível.
+                Após o envio da manifestação, a nossa equipe analisará a sua solicitação e retornará o mais breve possível.
               </p>
             </div>
           </div>
