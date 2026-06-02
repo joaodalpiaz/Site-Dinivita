@@ -58,6 +58,7 @@ export default function Footer() {
               <h3 className="text-[#34D399] font-bold text-xl mb-4">Link Úteis</h3>
               <ul className="space-y-3 text-slate-300 text-sm">
                 <li><a href="/perguntas-frequentes" className="hover:text-[#34D399] transition-colors">Perguntas e Respostas</a></li>
+                <li><a href="/ouvidoria" className="hover:text-[#34D399] transition-colors">Ouvidoria</a></li>
                 <li><a href="/sac" className="hover:text-[#34D399] transition-colors">SAC</a></li>
               </ul>
             </div>

@@ -36,6 +36,7 @@ export default function Header() {
         { name: "SAC", href: "/sac", icon: Headset }
       ]
     },
+    { name: "Ouvidoria", href: "/ouvidoria" },
   ];
 
   return (
