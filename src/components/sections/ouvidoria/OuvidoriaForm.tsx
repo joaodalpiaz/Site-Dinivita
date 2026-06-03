@@ -71,7 +71,7 @@ export function OuvidoriaForm() {
             <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 shadow-sm">
               <h3 className="text-xl font-bold text-[#10A09A] mb-4">Quando utilizar?</h3>
               <ul className="space-y-3">
-                {['Registrar uma reclamação.', 'Enviar uma sugestão de melhoria.', 'Registrar um elogio.', 'Reportar alguma situação específica.', 'Solicitar informações adicionais.'].map((item, index) => (
+                {['Registrar uma reclamação.', 'Enviar uma sugestão de melhoria.', 'Registrar um elogio.', 'Reportar alguma situação específica.','Realizar uma denúncia.', 'Solicitar informações adicionais.'].map((item, index) => (
                   <li key={index} className="flex items-start">
                     <span className="text-[#34D399] mr-3 font-bold">✓</span>
                     <span className="text-slate-600">{item}</span>
@@ -115,6 +115,7 @@ export function OuvidoriaForm() {
                   <option value="Sugestão">Sugestão</option>
                   <option value="Elogio">Elogio</option>
                   <option value="Solicitação">Solicitação</option>
+                  <option value="Denúncia">Denúncia</option>
                   <option value="Outros">Outros</option>
                 </select>
               </div>
