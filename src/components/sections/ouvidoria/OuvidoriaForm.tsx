@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { enviarOuvidoria } from '@/actions/ouvidoria';
+import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
 
 export function OuvidoriaForm() {
   const [carregando, setCarregando] = useState(false);
@@ -9,6 +10,10 @@ export function OuvidoriaForm() {
   const [mensagemErro, setMensagemErro] = useState<string | null>(null);
   
   const [telefone, setTelefone] = useState("");
+  
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
   const maskWhatsApp = (value: string) => {
     return value
@@ -20,17 +25,29 @@ export function OuvidoriaForm() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!turnstileToken) {
+      setMensagemErro("Por favor, aguarde a verificação de segurança.");
+      return;
+    }
+
     setCarregando(true);
     setMensagemErro(null);
     setMensagemSucesso(null);
 
     const formData = new FormData(event.currentTarget);
+    formData.append("turnstileToken", turnstileToken);
+
     const resultado = await enviarOuvidoria(formData);
 
     if (resultado.sucesso && resultado.protocolo) {
       setMensagemSucesso({ protocolo: resultado.protocolo });
       (event.target as HTMLFormElement).reset();
       setTelefone("");
+      
+      setTurnstileToken(""); 
+      
+      turnstileRef.current?.reset();
     } else {
       setMensagemErro(resultado.erro || 'Erro ao enviar manifestação.');
     }
@@ -131,11 +148,21 @@ export function OuvidoriaForm() {
                 </label>
               </div>
               
+              <div className="pt-4 flex flex-col items-center justify-center min-h-[65px]">
+                <Turnstile 
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!} 
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken("")}
+                  options={{ theme: 'light' }}
+                />
+              </div>
+
               <div className="pt-6 text-center">
                 <button 
                   type="submit" 
-                  disabled={carregando}
-                  className={`btn-gradient px-12 py-4 rounded-full font-bold text-lg shadow-md transition-all text-white w-full md:w-auto min-w-[250px] ${carregando ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105"}`}
+                  disabled={carregando || !turnstileToken}
+                  className={`btn-gradient px-12 py-4 rounded-full font-bold text-lg shadow-md transition-all text-white w-full md:w-auto min-w-[250px] ${(carregando || !turnstileToken) ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105"}`}
                 >
                   {carregando ? "A enviar..." : "Enviar Manifestação"}
                 </button>

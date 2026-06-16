@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { enviarContato } from "@/actions/contato";
+import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
 
 export default function ContatoFormMap() {
   const [formData, setFormData] = useState({ nome: "", email: "", telefone: "", mensagem: "" });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
+  
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
   const maskTelefone = (value: string) => {
     return value
@@ -20,15 +25,25 @@ export default function ContatoFormMap() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedbackMessage(null);
+
+    if (!turnstileToken) {
+      setFeedbackMessage({ type: 'error', text: "Por favor, aguarde a verificação de segurança." });
+      return;
+    }
+
     setIsSubmitting(true);
 
-    const response = await enviarContato(formData);
+    const response = await enviarContato({ ...formData, turnstileToken });
 
     setIsSubmitting(false);
 
     if (response.success) {
       setFeedbackMessage({ type: 'success', text: response.message });
       setFormData({ nome: "", email: "", telefone: "", mensagem: "" });
+      
+      setTurnstileToken(""); 
+      
+      turnstileRef.current?.reset();
     } else {
       setFeedbackMessage({ type: 'error', text: response.message });
     }
@@ -87,12 +102,23 @@ export default function ContatoFormMap() {
                 onChange={(e) => setFormData({...formData, mensagem: e.target.value})}
                 required 
               />
+              
+              <div className="pt-2 min-h-[65px]">
+                <Turnstile 
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!} 
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken("")}
+                  options={{ theme: 'light' }}
+                />
+              </div>
+
               <div className="pt-2">
                 <button 
                   type="submit" 
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !turnstileToken}
                   className={`btn-gradient px-12 py-4 rounded-full font-bold text-lg shadow-md transition-all text-white w-full md:w-auto ${
-                    isSubmitting ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105 active:scale-95"
+                    (isSubmitting || !turnstileToken) ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105 active:scale-95"
                   }`}
                 >
                   {isSubmitting ? "Enviando..." : "Enviar Mensagem"}

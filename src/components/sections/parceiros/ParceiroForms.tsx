@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { submeterParceria } from "@/actions/parceiros"; 
+import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
 
 export default function ParceiroForms() {
   const [formDataEmpresa, setFormDataEmpresa] = useState({ razao: "", fantasia: "", cnpj: "", whatsapp: "", email: "", mensagem: "" });
@@ -12,6 +13,12 @@ export default function ParceiroForms() {
   const [isSubmittingEmpresa, setIsSubmittingEmpresa] = useState(false);
   const [isSubmittingLiberal, setIsSubmittingLiberal] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
+
+  const [tokenEmpresa, setTokenEmpresa] = useState<string>("");
+  const [tokenLiberal, setTokenLiberal] = useState<string>("");
+
+  const turnstileEmpresaRef = useRef<TurnstileInstance>(null);
+  const turnstileLiberalRef = useRef<TurnstileInstance>(null);
 
   const maskCPF = (value: string) => {
     return value
@@ -83,6 +90,12 @@ export default function ParceiroForms() {
   const handleSubmitEmpresa = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedbackMessage(null);
+
+    if (!tokenEmpresa) {
+      setFeedbackMessage({ type: 'error', text: "Por favor, aguarde a verificação de segurança no formulário de Empresa." });
+      return;
+    }
+
     if (!validateCNPJ(formDataEmpresa.cnpj)) {
       setErrors({ ...errors, cnpj: "CNPJ Inválido" });
       return;
@@ -95,7 +108,8 @@ export default function ParceiroForms() {
       documento: formDataEmpresa.cnpj,
       email: formDataEmpresa.email,
       whatsapp: formDataEmpresa.whatsapp,
-      mensagem: formDataEmpresa.mensagem
+      mensagem: formDataEmpresa.mensagem,
+      turnstileToken: tokenEmpresa
     }, "Empresa");
     
     setIsSubmittingEmpresa(false);
@@ -103,6 +117,9 @@ export default function ParceiroForms() {
     if (response.success) {
       setFeedbackMessage({ type: 'success', text: response.message });
       setFormDataEmpresa({ razao: "", fantasia: "", cnpj: "", whatsapp: "", email: "", mensagem: "" });
+      
+      setTokenEmpresa(""); 
+      turnstileEmpresaRef.current?.reset();
     } else {
       setFeedbackMessage({ type: 'error', text: response.message });
     }
@@ -111,6 +128,12 @@ export default function ParceiroForms() {
   const handleSubmitLiberal = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedbackMessage(null);
+
+    if (!tokenLiberal) {
+      setFeedbackMessage({ type: 'error', text: "Por favor, aguarde a verificação de segurança no formulário de Profissional Liberal." });
+      return;
+    }
+
     if (!validateCPF(formDataLiberal.cpf)) {
       setErrors({ ...errors, cpf: "CPF Inválido" });
       return;
@@ -122,7 +145,8 @@ export default function ParceiroForms() {
       documento: formDataLiberal.cpf,
       email: formDataLiberal.email,
       whatsapp: formDataLiberal.whatsapp,
-      mensagem: formDataLiberal.mensagem
+      mensagem: formDataLiberal.mensagem,
+      turnstileToken: tokenLiberal
     }, "Profissional Liberal");
     
     setIsSubmittingLiberal(false);
@@ -130,6 +154,9 @@ export default function ParceiroForms() {
     if (response.success) {
       setFeedbackMessage({ type: 'success', text: response.message });
       setFormDataLiberal({ nome: "", cpf: "", whatsapp: "", email: "", mensagem: "" });
+      
+      setTokenLiberal(""); 
+      turnstileLiberalRef.current?.reset();
     } else {
       setFeedbackMessage({ type: 'error', text: response.message });
     }
@@ -189,11 +216,21 @@ export default function ParceiroForms() {
               />
               <textarea placeholder="Descreva aqui sua intenção de parceria" rows={4} className={`${inputStyle} resize-none`} value={formDataEmpresa.mensagem} onChange={e => setFormDataEmpresa({...formDataEmpresa, mensagem: e.target.value})} required />
               
+              <div className="pt-2 min-h-[65px] flex justify-center">
+                <Turnstile 
+                  ref={turnstileEmpresaRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!} 
+                  onSuccess={(t) => setTokenEmpresa(t)}
+                  onExpire={() => setTokenEmpresa("")}
+                  options={{ theme: 'light' }}
+                />
+              </div>
+
               <div className="pt-4 text-center">
                 <button 
                   type="submit" 
-                  disabled={isSubmittingEmpresa}
-                  className={`btn-gradient px-12 py-4 rounded-full font-bold text-lg shadow-md transition-all text-white w-full ${isSubmittingEmpresa ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105"}`}
+                  disabled={isSubmittingEmpresa || !tokenEmpresa}
+                  className={`btn-gradient px-12 py-4 rounded-full font-bold text-lg shadow-md transition-all text-white w-full ${(isSubmittingEmpresa || !tokenEmpresa) ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105"}`}
                 >
                   {isSubmittingEmpresa ? "A enviar..." : "Enviar"}
                 </button>
@@ -234,11 +271,21 @@ export default function ParceiroForms() {
               />
               <textarea placeholder="Descreva aqui sua intenção de parceria" rows={4} className={`${inputStyle} resize-none`} value={formDataLiberal.mensagem} onChange={e => setFormDataLiberal({...formDataLiberal, mensagem: e.target.value})} required />
               
+              <div className="pt-2 min-h-[65px] flex justify-center">
+                <Turnstile 
+                  ref={turnstileLiberalRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!} 
+                  onSuccess={(t) => setTokenLiberal(t)}
+                  onExpire={() => setTokenLiberal("")}
+                  options={{ theme: 'light' }}
+                />
+              </div>
+
               <div className="pt-4 text-center">
                 <button 
                   type="submit" 
-                  disabled={isSubmittingLiberal}
-                  className={`btn-gradient px-12 py-4 rounded-full font-bold text-lg shadow-md transition-all text-white w-full ${isSubmittingLiberal ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105"}`}
+                  disabled={isSubmittingLiberal || !tokenLiberal}
+                  className={`btn-gradient px-12 py-4 rounded-full font-bold text-lg shadow-md transition-all text-white w-full ${(isSubmittingLiberal || !tokenLiberal) ? "opacity-70 cursor-not-allowed scale-95" : "hover:scale-105"}`}
                 >
                   {isSubmittingLiberal ? "A enviar..." : "Enviar"}
                 </button>
