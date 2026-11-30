@@ -42,9 +42,14 @@ export async function enviarOuvidoria(formData: FormData) {
     const dataAtual = new Date();
     const protocolo = `OUV-${dataAtual.getFullYear()}${(dataAtual.getMonth() + 1).toString().padStart(2, '0')}${dataAtual.getDate().toString().padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
 
+    const destinatario = process.env.OUVIDORIA_RECIPIENT_EMAIL?.trim();
+    if (!destinatario) {
+      throw new Error("OUVIDORIA_RECIPIENT_EMAIL não configurada.");
+    }
+
     const { error } = await resend.emails.send({
       from: "Ouvidoria <onboarding@resend.dev>",
-      to: "ouvidoriacorporativagreen@gmail.com",
+      to: destinatario,
       replyTo: email,
       subject: `NOVA OUVIDORIA (${tipo}) - Protocolo: ${protocolo}`,
       html: `

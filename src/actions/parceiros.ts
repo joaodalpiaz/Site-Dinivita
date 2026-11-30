@@ -46,9 +46,14 @@ export async function submeterParceria(dadosBrutos: unknown, tipoOriginal: "Empr
     const safeWhatsapp = escapeHtml(whatsapp);
     const safeMensagem = escapeHtml(mensagem);
 
+    const destinatario = process.env.PARCEIROS_RECIPIENT_EMAIL?.trim();
+    if (!destinatario) {
+      throw new Error("PARCEIROS_RECIPIENT_EMAIL não configurada.");
+    }
+
     const { error } = await resend.emails.send({
       from: "Green Innovation Web <onboarding@resend.dev>",
-      to: ["comercialgreeninnovation@outlook.com"],
+      to: [destinatario],
       subject: `NOVO PARCEIRO (${tipo}): ${safeNome}`,
       replyTo: email,
       html: `
