@@ -45,10 +45,10 @@ export default function SobreHistoria() {
             </h2>
             <div className="space-y-6 text-slate-600 leading-relaxed text-lg text-justify lg:text-left">
               <p>
-                Recentemente a empresa adquiriu duas outras empresas, Golden Motor Brasil (especializada em motores e controladores) e WM Mobility empresa especializada em projetos de veículos elétricos. Estas empresas por sua vez agregaram conhecimentos que permitiram a Green Innovation se estabelecer como uma empresa de soluções completas no setor de mobilidade elétrica.
+                A Green Innovation oferece soluções completas no setor de mobilidade elétrica.
               </p>
               <p>
-                Sendo o primeiro projeto automobilístico próprio o veículo Stima: <a href="https://www.stima3.com.br" target="_blank" rel="noopener noreferrer" className="text-[#10A09A] underline hover:text-[#061612] transition-colors">www.stima3.com.br</a>.
+                O primeiro projeto automobilístico próprio da empresa foi o veículo Stima: <a href="https://www.stima3.com.br" target="_blank" rel="noopener noreferrer" className="text-[#10A09A] underline hover:text-[#061612] transition-colors">www.stima3.com.br</a>.
               </p>
             </div>
           </div>
